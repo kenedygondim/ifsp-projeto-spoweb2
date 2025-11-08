@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\XmlController;
 use App\Http\Controllers\TimesController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +18,9 @@ Route::get('/cadastrar', function () {
 })->middleware(['auth', 'verified'])->name('cadastrar');
 
 Route::post('/cadastrar', [TimesController::class, 'salvar'])->middleware(['auth', 'verified'])->name('cadastrar');
+
+Route::get('/data-xml', [XmlController::class, 'gerarXml'])->middleware(['auth', 'verified'])->name('data-xml');
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
